@@ -1033,12 +1033,10 @@
 
 .about-company figure img[src*="section-photo-12"],
 .editorial-cover img[src*="IMG_3484"] {
-  height: auto !important;
-  max-height: 580px;
-  object-fit: contain !important;
-  background: transparent;
+  object-fit: cover !important;
+  object-position: center top !important;
 }
 .archive-card > img[src*="IMG_3484"] {
-  object-fit: contain !important;
-  background: #273429;
+  object-fit: cover !important;
+  object-position: center top !important;
 }
