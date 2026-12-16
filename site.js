@@ -12,11 +12,18 @@ const nextOffer = document.querySelector('#next-offer');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let category = 'all';
 let currentIndex = 0;
-let queuedSteps = 0;
-let isAnimating = false;
 let transitionVersion = 0;
 let activeAnimations = [];
 let transitionCards = [];
+
+function resetOfferTransition() {
+  transitionVersion += 1;
+  activeAnimations.forEach(animation => animation.cancel());
+  activeAnimations = [];
+  transitionCards.forEach(card => card.remove());
+  transitionCards = [];
+  slides.forEach(slide => slide.style.removeProperty('visibility'));
+}
 
 function matchingOffers() {
   return slides.filter(slide => category === 'all' || slide.dataset.category.split(' ').includes(category));
@@ -83,7 +90,7 @@ async function animateOfferStep(direction, version) {
     if (fromPosition === 0 && leaving) card.style.zIndex = '5';
     slide.parentElement.append(card);
     transitionCards.push(card);
-    const timing = { duration: 540, easing: 'cubic-bezier(.22, .68, 0, 1)', fill: 'both' };
+    const timing = { duration: 260, easing: 'cubic-bezier(.2, .8, .2, 1)', fill: 'both' };
     animations.push(card.animate([
       { transform: from, opacity: entering ? 0 : 1 },
       { transform: to, opacity: leaving ? 0 : 1 }
@@ -112,28 +119,14 @@ async function animateOfferStep(direction, version) {
 
 async function moveOffer(direction) {
   if (matchingOffers().length < 2) return;
-  queuedSteps += direction;
-  if (isAnimating) return;
-  isAnimating = true;
+  resetOfferTransition();
   const version = transitionVersion;
-  while (queuedSteps && version === transitionVersion) {
-    const step = Math.sign(queuedSteps);
-    queuedSteps -= step;
-    await animateOfferStep(step, version);
-  }
-  if (version === transitionVersion) isAnimating = false;
+  await animateOfferStep(direction, version);
 }
 
 filterButtons.forEach(button => {
   button.addEventListener('click', () => {
-    transitionVersion += 1;
-    activeAnimations.forEach(animation => animation.cancel());
-    activeAnimations = [];
-    transitionCards.forEach(card => card.remove());
-    transitionCards = [];
-    slides.forEach(slide => slide.style.removeProperty('visibility'));
-    queuedSteps = 0;
-    isAnimating = false;
+    resetOfferTransition();
     category = button.dataset.filter;
     currentIndex = 0;
     filterButtons.forEach(filter => filter.setAttribute('aria-pressed', String(filter === button)));
