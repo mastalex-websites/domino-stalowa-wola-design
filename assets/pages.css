@@ -833,62 +833,64 @@
   line-height: 1.65;
   color: #4f5e52;
 }
-.property-page .inquiry-panel { max-width: 820px; margin: 0 auto; }
+.property-page .inquiry-panel { max-width: 1220px; margin: 0 auto; }
 
-/* ===== Redesigned Contact / Inquiry Section ===== */
+/* ===== Redesigned Contact / Inquiry Section (Light & Left-Aligned) ===== */
 .inquiry-panel {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 28px;
-  max-width: 820px;
+  display: grid;
+  grid-template-columns: .75fr 1.25fr;
+  gap: 48px;
+  align-items: start;
+  max-width: 1220px;
   margin: 0 auto;
-  padding: 46px 42px;
-  border-radius: 26px;
-  background: #161f18;
-  border: 1px solid #2b3a2d;
-  color: var(--light);
+  padding: 52px;
+  border-radius: 24px;
+  background: #f5f6f2;
+  border: 1px solid #d7ddd5;
+  color: var(--ink);
+  text-align: left;
   scroll-margin-top: 100px;
 }
+.inquiry-panel,
+.inquiry-panel h2,
+.inquiry-panel p,
+.inquiry-panel label,
+.inquiry-panel summary,
+.inquiry-panel input,
+.inquiry-panel textarea,
+.form-panel,
+.form-panel h2,
+.form-panel p,
+.form-panel label,
+.form-panel summary,
+.form-panel input,
+.form-panel textarea {
+  text-align: left;
+}
 .inquiry-panel > div {
-  width: 100%;
-  padding-bottom: 24px;
-  border-bottom: 1px solid #28362a;
-  text-align: center;
+  text-align: left;
 }
 .inquiry-panel h2 {
-  font-size: clamp(30px, 3vw, 42px);
+  font-size: clamp(36px, 3.6vw, 50px);
   font-weight: 500;
-  letter-spacing: -.04em;
-  margin: 0 auto 14px;
-  color: var(--light);
+  letter-spacing: -.045em;
+  margin: 0 0 18px;
+  color: var(--ink);
 }
 .inquiry-panel .side-c {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 10px 18px;
   margin: 0;
-  font-size: 14px;
-  line-height: 1.6;
-  color: #b5c4ae;
+  font-size: 15px;
+  line-height: 1.9;
+  color: #3f4b42;
 }
-.inquiry-panel .side-c br { display: none; }
-.inquiry-panel .side-c span { color: var(--sage); }
 .inquiry-panel .side-c a {
-  display: inline-flex;
-  align-items: center;
-  padding: 7px 16px;
-  border-radius: 100px;
-  border: 1px solid #354737;
-  background: #1d281f;
-  color: var(--light);
-  font-size: 13px;
+  color: var(--ink);
   font-weight: 500;
-  transition: border-color .18s, background-color .18s;
+  text-decoration: underline;
+  text-decoration-color: #b7c2b7;
+  text-underline-offset: 4px;
 }
-.inquiry-panel .side-c a:hover { border-color: var(--sage); background: #243327; }
+.inquiry-panel .side-c a:hover { text-decoration-color: var(--ink); }
 
 .inquiry-panel .message-form {
   width: 100%;
@@ -897,10 +899,10 @@
 }
 .form-panel {
   border-radius: 24px;
-  background: #161f18;
-  border: 1px solid #2b3a2d;
-  color: var(--light);
-  padding: 38px 34px;
+  background: #f5f6f2;
+  border: 1px solid #d7ddd5;
+  color: var(--ink);
+  padding: 40px 38px;
 }
 .form-panel .message-form > label:has(input[name="Telefon"]):not(:has(~ label input[name="Email"])) {
   grid-column: 1 / -1;
@@ -908,85 +910,85 @@
 .inquiry-panel .message-form > label,
 .form-panel .message-form > label {
   font-size: 11px;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: .04em;
-  color: #b8c6b2;
+  color: #3f4c42;
 }
 .inquiry-panel .message-form input,
 .inquiry-panel .message-form textarea,
 .form-panel .message-form input,
 .form-panel .message-form textarea {
-  margin-top: 8px;
-  padding: 13px 15px;
-  border: 1px solid #2f4032;
-  border-radius: 12px;
-  background: #0f1611;
-  color: var(--light);
+  margin-top: 7px;
+  padding: 12px 14px;
+  border: 1px solid #c3ccc2;
+  border-radius: 10px;
+  background: #ffffff;
+  color: var(--ink);
   font-size: 14px;
-  transition: border-color .18s, box-shadow .18s, background-color .18s;
+  transition: border-color .18s, box-shadow .18s;
 }
 .inquiry-panel .message-form input::placeholder,
 .inquiry-panel .message-form textarea::placeholder,
 .form-panel .message-form input::placeholder,
 .form-panel .message-form textarea::placeholder {
-  color: #6f7e6e;
+  color: #88948a;
 }
 .inquiry-panel .message-form input:focus,
 .inquiry-panel .message-form textarea:focus,
 .form-panel .message-form input:focus,
 .form-panel .message-form textarea:focus {
   outline: none;
-  border-color: var(--sage);
-  background: #121b15;
-  box-shadow: 0 0 0 3px rgba(167, 179, 157, 0.16);
+  border-color: #233024;
+  box-shadow: 0 0 0 3px rgba(35, 48, 36, 0.1);
 }
 .form-panel .custom-select-trigger {
-  border-color: #2f4032;
-  background: #0f1611;
-  color: var(--light);
-  border-radius: 12px;
+  justify-content: space-between;
+  text-align: left;
+  padding: 12px 36px 12px 14px;
+  border: 1px solid #c3ccc2;
+  background: #ffffff;
+  color: var(--ink);
+  border-radius: 10px;
 }
-.form-panel .custom-select-trigger:hover,
-.form-panel .custom-select.is-open .custom-select-trigger {
-  border-color: var(--sage);
-  background: #121b15;
-  box-shadow: 0 0 0 3px rgba(167, 179, 157, 0.16);
-}
+.form-panel .custom-select-option { text-align: left; }
 .inquiry-panel .message-form .f-check,
 .form-panel .message-form .f-check {
+  justify-content: flex-start;
+  text-align: left;
   margin-top: 4px;
   font-size: 12px;
-  color: #b8c6b2;
+  color: #3f4c42;
 }
 .inquiry-panel .message-form .f-check input,
 .form-panel .message-form .f-check input {
-  accent-color: var(--sage);
+  accent-color: #233024;
   padding: 0;
   border-radius: 4px;
 }
 .inquiry-panel .privacy-details > summary,
 .form-panel .privacy-details > summary {
-  color: var(--sage);
+  color: #4f6148;
   font-size: 11px;
+  text-align: left;
 }
 .inquiry-panel .privacy-details > p,
 .form-panel .privacy-details > p {
-  color: #9aab95;
+  color: #5b6853;
   font-size: 11.5px;
   line-height: 1.7;
-  max-width: 64ch;
-  margin: 10px auto 0;
+  margin: 10px 0 0;
+  text-align: left;
 }
 .inquiry-panel .message-form > button,
 .form-panel .message-form > button {
-  justify-self: center;
-  min-width: 220px;
-  min-height: 48px;
-  padding: 13px 34px;
+  justify-self: start;
+  min-width: 180px;
+  min-height: 46px;
+  padding: 12px 32px;
   margin-top: 4px;
   border-radius: 100px;
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--ink);
+  color: var(--light);
   font-size: 13px;
   font-weight: 600;
   transition: transform .18s, opacity .18s;
@@ -994,12 +996,13 @@
 .inquiry-panel .message-form > button:hover,
 .form-panel .message-form > button:hover {
   transform: translateY(-1px);
-  opacity: .94;
+  opacity: .92;
 }
 .inquiry-panel .form-help,
 .form-panel .form-help {
-  color: #849481;
+  color: #617256;
   font-size: 11.5px;
+  text-align: left;
 }
 
 @media (max-width: 960px) {
@@ -1011,13 +1014,18 @@
     position: static;
     order: -1;
   }
+  .inquiry-panel {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding: 36px 28px;
+  }
 }
 @media (max-width: 760px) {
   .property-page .property-showcase { height: 340px; min-height: 280px; border-radius: 18px; }
   .property-card { padding: 22px 18px; border-radius: 16px; }
   .property-card .detail-features { grid-template-columns: 1fr; }
   .property-side-card { padding: 22px 18px; border-radius: 18px; }
-  .inquiry-panel { padding: 30px 20px; border-radius: 20px; }
+  .inquiry-panel { padding: 28px 20px; border-radius: 20px; }
   .inquiry-panel .message-form { grid-template-columns: 1fr; }
   .form-panel { padding: 26px 20px; border-radius: 20px; }
   .form-panel .message-form { grid-template-columns: 1fr; }
