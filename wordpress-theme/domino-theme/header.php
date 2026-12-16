@@ -21,6 +21,7 @@
 		<div class="nav-links">
 			<a href="<?php echo esc_url( domino_offers_url() ); ?>"<?php echo ( is_post_type_archive( 'property' ) || is_tax( array( 'property-status', 'property-city' ) ) || is_page( 'oferty' ) ) ? ' aria-current="page"' : ''; ?>>Oferty</a>
 			<a href="<?php echo esc_url( home_url( '/o-firmie/' ) ); ?>"<?php echo is_page( 'o-firmie' ) ? ' aria-current="page"' : ''; ?>>O firmie</a>
+			<a href="<?php echo esc_url( home_url( '/kalkulator-oplat/' ) ); ?>"<?php echo is_page( 'kalkulator-oplat' ) ? ' aria-current="page"' : ''; ?>>Kalkulator opłat</a>
 			<a href="<?php echo esc_url( home_url( '/kategoria/blog/' ) ); ?>"<?php echo ( is_home() || is_category() || is_singular( 'post' ) ) ? ' aria-current="page"' : ''; ?>>Blog</a>
 			<a href="<?php echo esc_url( home_url( '/faq/' ) ); ?>"<?php echo is_page( 'faq' ) ? ' aria-current="page"' : ''; ?>>FAQ</a>
 			<a href="<?php echo esc_url( home_url( '/kontakt/' ) ); ?>"<?php echo is_page( 'kontakt' ) ? ' aria-current="page"' : ''; ?>>Kontakt</a>
@@ -32,10 +33,10 @@
 				<a href="<?php echo esc_url( home_url( '/' ) ); ?>">Strona główna</a>
 				<a href="<?php echo esc_url( domino_offers_url() ); ?>">Oferty</a>
 				<a href="<?php echo esc_url( home_url( '/o-firmie/' ) ); ?>">O firmie</a>
+				<a href="<?php echo esc_url( home_url( '/kalkulator-oplat/' ) ); ?>">Kalkulator opłat</a>
 				<a href="<?php echo esc_url( home_url( '/kategoria/blog/' ) ); ?>">Blog</a>
 				<a href="<?php echo esc_url( home_url( '/faq/' ) ); ?>">FAQ</a>
 				<a href="<?php echo esc_url( home_url( '/kontakt/' ) ); ?>">Kontakt</a>
-				<a href="<?php echo esc_url( home_url( '/kalkulator-oplat/' ) ); ?>">Kalkulator opłat</a>
 				<a href="<?php echo esc_url( home_url( '/dodaj-nieruchomosc/' ) ); ?>">Zgłoś nieruchomość</a>
 			</div>
 		</details>

@@ -16,8 +16,10 @@
 		<h3>Biuro</h3>
 		<p>
 			<a href="<?php echo esc_url( home_url( '/o-firmie/' ) ); ?>">O firmie</a> ·
-			<a href="<?php echo esc_url( home_url( '/kontakt/' ) ); ?>">Kontakt</a> ·
-			<a href="<?php echo esc_url( home_url( '/faq/' ) ); ?>">FAQ</a>
+			<a href="<?php echo esc_url( home_url( '/kalkulator-oplat/' ) ); ?>">Kalkulator opłat</a> ·
+			<a href="<?php echo esc_url( home_url( '/kategoria/blog/' ) ); ?>">Blog</a> ·
+			<a href="<?php echo esc_url( home_url( '/faq/' ) ); ?>">FAQ</a> ·
+			<a href="<?php echo esc_url( home_url( '/kontakt/' ) ); ?>">Kontakt</a>
 		</p>
 		<p>al. Jana Pawła II 25/2<br/>Budynek TKB, parter<br/>37-450 Stalowa Wola<br/>pon.–pt. 9.30–17.00</p>
 	</div>

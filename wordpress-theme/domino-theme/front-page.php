@@ -41,25 +41,24 @@ $statuses = get_terms(
 	<nav aria-label="Nawigacja główna" class="nav">
 		<a aria-label="DOMINO, strona główna" class="brand" href="#start">DOMINO<span>NIERUCHOMOŚCI</span></a>
 		<div class="nav-links">
-			<a href="#oferty">Oferty</a>
-			<a href="#jak-dzialamy">Jak działamy</a>
-			<a href="#opinie">Opinie</a>
-			<a href="#uslugi">Usługi</a>
-			<a href="#blog">Blog</a>
-			<a href="#kontakt">Kontakt</a>
+			<a href="<?php echo esc_url( domino_offers_url() ); ?>">Oferty</a>
+			<a href="<?php echo esc_url( home_url( '/o-firmie/' ) ); ?>">O firmie</a>
+			<a href="<?php echo esc_url( home_url( '/kalkulator-oplat/' ) ); ?>">Kalkulator opłat</a>
+			<a href="<?php echo esc_url( home_url( '/kategoria/blog/' ) ); ?>">Blog</a>
+			<a href="<?php echo esc_url( home_url( '/faq/' ) ); ?>">FAQ</a>
+			<a href="<?php echo esc_url( home_url( '/kontakt/' ) ); ?>">Kontakt</a>
 		</div>
 		<a class="nav-submit" href="<?php echo esc_url( home_url( '/dodaj-nieruchomosc/' ) ); ?>">Zgłoś nieruchomość <span aria-hidden="true">↗</span></a>
 		<details class="mobile-nav">
 			<summary aria-label="Otwórz menu"><span></span><span></span></summary>
 			<div class="dropdown-links">
 				<a href="<?php echo esc_url( home_url( '/' ) ); ?>">Strona główna</a>
-				<a href="#oferty">Oferty</a>
-				<a href="#jak-dzialamy">Jak działamy</a>
-				<a href="#opinie">Opinie</a>
-				<a href="#uslugi">Usługi</a>
-				<a href="#blog">Blog</a>
-				<a href="#kontakt">Kontakt</a>
-				<a href="tel:+48509026303">Zadzwoń</a>
+				<a href="<?php echo esc_url( domino_offers_url() ); ?>">Oferty</a>
+				<a href="<?php echo esc_url( home_url( '/o-firmie/' ) ); ?>">O firmie</a>
+				<a href="<?php echo esc_url( home_url( '/kalkulator-oplat/' ) ); ?>">Kalkulator opłat</a>
+				<a href="<?php echo esc_url( home_url( '/kategoria/blog/' ) ); ?>">Blog</a>
+				<a href="<?php echo esc_url( home_url( '/faq/' ) ); ?>">FAQ</a>
+				<a href="<?php echo esc_url( home_url( '/kontakt/' ) ); ?>">Kontakt</a>
 				<a href="<?php echo esc_url( home_url( '/dodaj-nieruchomosc/' ) ); ?>">Zgłoś nieruchomość</a>
 			</div>
 		</details>
