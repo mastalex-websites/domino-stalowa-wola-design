@@ -42,6 +42,7 @@ function renderOffers() {
 }
 
 function renderOfferIndex() {
+  if (!offerIndex) return;
   offerIndex.replaceChildren();
   matchingOffers().forEach(slide => {
     const entry = slide.querySelector('a').cloneNode(true);
@@ -143,10 +144,12 @@ filterButtons.forEach(button => {
 
 nextOffer.addEventListener('click', () => moveOffer(1));
 previousOffer.addEventListener('click', () => moveOffer(-1));
-moreButton.addEventListener('click', () => {
-  offerIndex.hidden = !offerIndex.hidden;
-  moreButton.setAttribute('aria-expanded', String(!offerIndex.hidden));
-});
+if (moreButton && offerIndex) {
+  moreButton.addEventListener('click', () => {
+    offerIndex.hidden = !offerIndex.hidden;
+    moreButton.setAttribute('aria-expanded', String(!offerIndex.hidden));
+  });
+}
 
 const approachTabs = [...document.querySelectorAll('.approach-tabs [role="tab"]')];
 const approachPanels = [...document.querySelectorAll('.approach-panel')];
