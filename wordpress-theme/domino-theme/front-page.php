@@ -316,7 +316,7 @@ $statuses = get_terms(
 
 	<section aria-labelledby="conversation-title" class="conversation">
 		<p>Planujesz sprzedaż lub zakup?</p>
-		<h2 id="conversation-title">Porozmawiajmy.</h2>
+		<h2 id="conversation-title">Porozmawiajmy</h2>
 		<div class="calls">
 			<a class="pill" href="tel:+48509026303">Zadzwoń: 509 026 303 <span aria-hidden="true">↗</span></a>
 			<a class="pill" href="tel:+48535026333">Zadzwoń: 535 026 333 <span aria-hidden="true">↗</span></a>
