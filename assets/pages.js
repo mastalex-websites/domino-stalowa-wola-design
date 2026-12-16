@@ -39,7 +39,7 @@ function initializeCatalog() {
     });
     const visible = new Set(matches.slice(0, limit));
     cards.forEach(card => { card.hidden = !visible.has(card); });
-    count.textContent = `Widoczne oferty: ${Math.min(limit, matches.length)} z ${matches.length}`;
+    if (count) count.textContent = '';
     empty.hidden = matches.length > 0;
     more.hidden = limit >= matches.length;
 
