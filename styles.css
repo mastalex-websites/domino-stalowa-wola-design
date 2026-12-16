@@ -44,14 +44,13 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
   height: min(860px, calc(100svh - 14px));
   padding: 96px 4% 28px;
   overflow: hidden;
-  isolation: isolate;
   border-radius: 0 0 24px 24px;
   background: var(--paper);
   color: var(--ink);
 }
 .hero-visual {
   position: absolute;
-  z-index: -1;
+  z-index: 0;
   inset: 0 26% 0 0;
   background: url('./assets/domino-hero.jpg') 44% center / cover no-repeat;
   filter: saturate(.48);
@@ -60,7 +59,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 .hero::after {
   content: "";
   position: absolute;
-  z-index: -1;
+  z-index: 1;
   inset: 0;
   pointer-events: none;
   background: linear-gradient(180deg, #e9edebeb, #e9edeb00 24%, #e9edeb00 83%, #e9edeb52);
@@ -96,7 +95,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 .dropdown-links { position: absolute; top: calc(100% + 9px); right: 0; width: 230px; padding: 10px; border: 1px solid #d4dad5; border-radius: 12px; background: #f4f5f1; color: var(--ink); box-shadow: 0 12px 35px #101a1817; }
 .dropdown-links a { display: block; padding: 10px; font-size: 12px; border-radius: 5px; }
 .dropdown-links a:hover { background: #e3e8e2; }
-.hero-content { position: relative; margin: auto 0 auto auto; width: min(52%, 680px); text-align: center; }
+.hero-content { position: relative; z-index: 2; margin: auto 0 auto auto; width: min(52%, 680px); text-align: center; }
 .hero-content h1 { margin: 0 0 18px; font-size: clamp(36px, 3.8vw, 68px); line-height: 1.04; font-weight: 500; letter-spacing: -.055em; }
 .hero-content h1 span { color: var(--muted); }
 .hero-description { font-size: 14px; line-height: 1.6; max-width: 440px; margin: 0 auto; color: #515d55; }
@@ -109,12 +108,12 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 .pill { background: var(--light); color: var(--ink); }
 .pill > span { font-size: 20px; }
 .secondary-link { display: flex; align-items: center; gap: 15px; padding: 10px 0; font-size: 12px; border-bottom: 1px solid #a3ada4; }
-.hero-facts { position: relative; align-self: flex-start; margin-top: 16px; display: flex; gap: 12px; text-align: center; }
+.hero-facts { position: relative; z-index: 2; align-self: flex-start; margin-top: 16px; display: flex; gap: 12px; text-align: center; }
 .hero-facts > div { min-width: 155px; padding: 14px 18px; border: 1px solid #ffffff8f; border-radius: 14px; background: #e9edeac9; backdrop-filter: blur(12px); }
 .hero-facts strong { display: block; font-size: 34px; font-weight: 500; letter-spacing: -.065em; line-height: 1; }
 .hero-facts strong span { font-size: 22px; }
 .hero-facts div > span { display: block; margin-top: 8px; font-size: 10px; line-height: 1.4; }
-.hero-scroll { position: absolute; right: 4%; bottom: 32px; display: flex; align-items: center; gap: 18px; font-size: 11px; }
+.hero-scroll { position: absolute; z-index: 2; right: 4%; bottom: 32px; display: flex; align-items: center; gap: 18px; font-size: 11px; }
 .hero-scroll span { font-size: 20px; }
 
 .story, .approach, .projects, .partners, .journal, .contact-details {
