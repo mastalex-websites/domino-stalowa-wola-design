@@ -41,6 +41,7 @@ $statuses = get_terms(
 	<nav aria-label="Nawigacja główna" class="nav">
 		<a aria-label="DOMINO, strona główna" class="brand" href="#start">DOMINO<span>NIERUCHOMOŚCI</span></a>
 		<div class="nav-links">
+			<a aria-current="page" href="<?php echo esc_url( home_url( '/' ) ); ?>">Strona główna</a>
 			<a href="<?php echo esc_url( domino_offers_url() ); ?>">Oferty</a>
 			<a href="<?php echo esc_url( home_url( '/o-firmie/' ) ); ?>">O firmie</a>
 			<a href="<?php echo esc_url( home_url( '/kalkulator-oplat/' ) ); ?>">Kalkulator opłat</a>

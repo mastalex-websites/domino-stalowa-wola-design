@@ -521,7 +521,12 @@
 .calculator-form .radio-label { justify-content: center; text-align: center; }
 .faq-answers summary { justify-content: center; text-align: center; position: relative; padding-inline: 32px; }
 .faq-answers summary span { position: absolute; right: 0; }
-.calculation-row { grid-template-columns: 1fr; gap: 6px; justify-items: center; text-align: center; }
+.calculation-row { grid-template-columns: 1fr auto; gap: 18px; justify-items: stretch; text-align: left; }
+.calculation-row dt { text-align: left; }
+.calculation-row dd { text-align: right; font-weight: 600; }
+.calculation-total { border-bottom: 0; padding: 16px 18px; margin-top: 8px; border-radius: 12px; background: rgba(255, 255, 255, 0.58); }
+.calculation-total:last-child { background: #233024; color: #f0f1e8; }
+.calculation-total:last-child dt, .calculation-total:last-child dd { color: #f0f1e8; }
 .editorial-links { text-align: center; }
 
 /* ===== Redesigned Property Detail Page (2-Column Editorial Layout) ===== */

@@ -19,6 +19,7 @@
 	<nav aria-label="Nawigacja główna" class="nav">
 		<a class="brand" href="<?php echo esc_url( home_url( '/' ) ); ?>">DOMINO<span>NIERUCHOMOŚCI</span></a>
 		<div class="nav-links">
+			<a href="<?php echo esc_url( home_url( '/' ) ); ?>">Strona główna</a>
 			<a href="<?php echo esc_url( domino_offers_url() ); ?>"<?php echo ( is_post_type_archive( 'property' ) || is_tax( array( 'property-status', 'property-city' ) ) || is_page( 'oferty' ) ) ? ' aria-current="page"' : ''; ?>>Oferty</a>
 			<a href="<?php echo esc_url( home_url( '/o-firmie/' ) ); ?>"<?php echo is_page( 'o-firmie' ) ? ' aria-current="page"' : ''; ?>>O firmie</a>
 			<a href="<?php echo esc_url( home_url( '/kalkulator-oplat/' ) ); ?>"<?php echo is_page( 'kalkulator-oplat' ) ? ' aria-current="page"' : ''; ?>>Kalkulator opłat</a>
