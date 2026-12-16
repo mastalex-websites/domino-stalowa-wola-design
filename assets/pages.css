@@ -333,6 +333,9 @@
   .sub-title .sub-lead { font-size: 14px; }
   .catalog-layout { display: block; }
   .filter-column { position: static; margin-bottom: 30px; }
+  .filter-drawer > summary { display: flex; align-items: center; justify-content: center; position: relative; padding-inline: 38px; font-weight: 500; }
+  .filter-drawer > summary::after { content: ""; position: absolute; right: 0; width: 32px; height: 32px; border: 1px solid #8e9e86; border-radius: 50%; background: rgba(255, 255, 255, 0.55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14' fill='none'%3E%3Cpath d='M3 5.25L7 9.25L11 5.25' stroke='%23161b18' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 14px no-repeat; transition: transform .2s ease; }
+  .filter-drawer[open] > summary::after { transform: rotate(180deg); }
   .category-directory { display: none; }
   .catalog-grid { grid-template-columns: 1fr 1fr; gap: 17px; }
   .catalog-photo { height: 210px; }
