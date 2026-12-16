@@ -23,7 +23,7 @@
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
-<link href="./styles.css?v=10" rel="stylesheet"/>
+<link href="./styles.css?v=11" rel="stylesheet"/>
 <meta content="/domino-stalowa-wola-design/" name="site-base"/></head>
 <body>
 <a class="skip-link" href="#tresc">Przejdź do treści</a>
@@ -63,11 +63,53 @@
 <a class="secondary-link" href="/domino-stalowa-wola-design/dodaj-nieruchomosc/">Zgłoś nieruchomość <span aria-hidden="true">↗</span></a>
 </div>
 </div>
+<div class="hero-bottom">
 <div aria-label="Informacje o biurze" class="hero-facts">
 <div><strong>2012</strong><span>od tego roku<br/>na lokalnym rynku</span></div>
 <div><strong>2<span>%</span></strong><span>standardowa prowizja<br/>za pośrednictwo</span></div>
 </div>
-<a class="hero-scroll" href="#tresc">Poznaj DOMINO <span aria-hidden="true">↓</span></a>
+<form action="/domino-stalowa-wola-design/oferty/" aria-label="Wyszukiwarka nieruchomości" class="hero-search" id="hero-search" method="get">
+<label class="hero-search-field"><span>Kategoria</span>
+<select name="cat">
+<option value="">Wszystkie kategorie</option>
+<option value="mieszkania-sprzedaz">Mieszkania sprzedaż</option>
+<option value="mieszkania-wynajem">Mieszkania wynajem</option>
+<option value="domy-sprzedaz">Domy sprzedaż</option>
+<option value="domy-wynajem">Domy wynajem</option>
+<option value="dzialki-sprzedaz">Działki sprzedaż</option>
+<option value="inwestycje-deweloperskie">Inwestycje deweloperskie</option>
+<option value="lokale-sprzedaz">Lokale sprzedaż</option>
+<option value="lokale-wynajem">Lokale wynajem</option>
+</select>
+</label>
+<label class="hero-search-field"><span>Lokalizacja</span>
+<select name="city">
+<option value="">Cały region</option>
+<option>Stalowa Wola</option>
+<option>Nisko</option>
+<option>Pysznica</option>
+<option>Rozwadów</option>
+<option>Ruda</option>
+<option>Ruda Przyszów</option>
+<option>Jastkowice</option>
+<option>Zaleszany</option>
+<option>Agatówka</option>
+<option>Radomyśl nad Sanem</option>
+<option>Turbia</option>
+<option>Kotowa Wola</option>
+<option>Przyszów</option>
+<option>Rzeszów</option>
+</select>
+</label>
+<label class="hero-search-field"><span>Powierzchnia od (m²)</span>
+<input inputmode="numeric" min="0" name="amin" placeholder="np. 50" type="number"/>
+</label>
+<label class="hero-search-field"><span>Cena do (zł)</span>
+<input inputmode="numeric" min="0" name="pmax" placeholder="np. 600 000" type="number"/>
+</label>
+<button class="hero-search-submit" type="submit">Szukaj <span aria-hidden="true">↗</span></button>
+</form>
+</div>
 </header>
 <main>
 <section aria-label="Dlaczego DOMINO" class="story" id="tresc">
@@ -148,5 +190,5 @@
 </main>
 <footer><span>© Biuro Nieruchomości DOMINO</span><span>Stalowa Wola · <a href="/domino-stalowa-wola-design/property-city/nisko/">Nisko</a> · <a href="/domino-stalowa-wola-design/property-city/pysznica/">Pysznica</a> · Rozwadów · Zaleszany · <a href="/domino-stalowa-wola-design/property-city/jastkowice/">Jastkowice</a></span></footer>
 </div>
-<script src="./site.js?v=5" type="module"></script></body>
+<script src="./site.js?v=6" type="module"></script></body>
 </html>

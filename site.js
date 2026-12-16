@@ -236,6 +236,117 @@ reducedMotion.addEventListener('change', scheduleStoryHighlight);
 document.fonts.ready.then(scheduleStoryHighlight);
 highlightStory();
 
+function initializeHeroSearch() {
+  const form = document.querySelector('#hero-search');
+  if (!form) return;
+
+  const selects = [...form.querySelectorAll('select')];
+  const instances = [];
+
+  function closeAll(except) {
+    instances.forEach(instance => {
+      if (instance !== except) instance.setOpen(false);
+    });
+  }
+
+  selects.forEach((select, idx) => {
+    const wrapper = document.createElement('div');
+    wrapper.className = 'hero-select';
+
+    const trigger = document.createElement('button');
+    trigger.type = 'button';
+    trigger.className = 'hero-select-trigger';
+    trigger.setAttribute('aria-haspopup', 'listbox');
+    trigger.setAttribute('aria-expanded', 'false');
+
+    const valueEl = document.createElement('span');
+    valueEl.className = 'hero-select-value';
+    const caret = document.createElement('span');
+    caret.className = 'hero-select-caret';
+    caret.setAttribute('aria-hidden', 'true');
+    trigger.append(valueEl, caret);
+
+    const menu = document.createElement('div');
+    menu.className = 'hero-select-menu';
+    menu.setAttribute('role', 'listbox');
+    menu.id = `hero-select-menu-${idx}`;
+    menu.hidden = true;
+    trigger.setAttribute('aria-controls', menu.id);
+
+    const optionButtons = [...select.options].map((option, optIdx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'hero-select-option';
+      btn.setAttribute('role', 'option');
+      btn.textContent = option.textContent;
+      btn.addEventListener('click', event => {
+        event.preventDefault();
+        event.stopPropagation();
+        select.selectedIndex = optIdx;
+        sync();
+        setOpen(false);
+        trigger.focus();
+      });
+      menu.append(btn);
+      return btn;
+    });
+
+    function sync() {
+      const selected = select.options[select.selectedIndex] || select.options[0];
+      valueEl.textContent = selected ? selected.textContent : '';
+      optionButtons.forEach((btn, i) => btn.setAttribute('aria-selected', String(i === select.selectedIndex)));
+    }
+
+    function setOpen(open) {
+      wrapper.classList.toggle('is-open', open);
+      trigger.setAttribute('aria-expanded', String(open));
+      menu.hidden = !open;
+    }
+
+    trigger.addEventListener('click', event => {
+      event.preventDefault();
+      event.stopPropagation();
+      const willOpen = menu.hidden;
+      closeAll(instance);
+      setOpen(willOpen);
+    });
+
+    wrapper.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !menu.hidden) {
+        event.preventDefault();
+        setOpen(false);
+        trigger.focus();
+      }
+    });
+
+    select.classList.add('hero-select-native');
+    select.tabIndex = -1;
+    select.setAttribute('aria-hidden', 'true');
+    select.before(wrapper);
+    wrapper.append(trigger, select, menu);
+
+    const instance = { wrapper, setOpen };
+    instances.push(instance);
+    sync();
+  });
+
+  document.addEventListener('click', event => {
+    if (!event.target.closest('.hero-select')) closeAll();
+  });
+
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const params = new URLSearchParams();
+    for (const [key, val] of new FormData(form).entries()) {
+      const clean = String(val).trim();
+      if (clean) params.set(key, clean);
+    }
+    const qs = params.toString();
+    location.href = form.action + (qs ? `?${qs}` : '');
+  });
+}
+
+initializeHeroSearch();
 renderOffers();
 renderOfferIndex();
 openAnchorPanel();
