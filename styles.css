@@ -390,11 +390,12 @@ footer { width: 88%; margin: auto; display: flex; justify-content: center; flex-
   .mobile-nav .dropdown-links a { flex-shrink: 0; padding: 10px 0; font-size: clamp(23px, 6vw, 32px); line-height: 1.2; letter-spacing: -.035em; border-radius: 0; }
   .mobile-nav .dropdown-links a:nth-last-child(-n+2) { font-size: 18px; letter-spacing: -.02em; }
   .mobile-nav[open] .dropdown-links { animation: menu-reveal 220ms ease-out; }
-  .hero-visual { inset: 0 0 auto; height: 450px; background-position: 44% 60%; mask-image: linear-gradient(180deg, #000 0%, #000 50%, transparent 100%); opacity: .82; }
-  .hero::after { background: linear-gradient(180deg, #e9edebbb, transparent 120px); }
-  .hero-content { position: relative; inset: auto; width: auto; margin: 140px 7% 0; text-align: center; }
-  .hero-content h1 { font-size: clamp(38px, 7.5vw, 57px); line-height: 1.02; margin: 0 0 22px; }
-  .hero-description { max-width: 440px; font-size: 14px; }
+  .hero-visual { inset: 0 0 auto; height: 320px; background-position: 44% 52%; mask-image: linear-gradient(180deg, #000 0%, #000 45%, transparent 100%); opacity: .88; }
+  .hero::after { background: linear-gradient(180deg, #e9edebcc 0%, #e9edeb00 95px, #e9edeb00 165px, #e9edebf0 265px, var(--paper) 315px); }
+  .hero-content { position: relative; inset: auto; width: auto; margin: 185px 7% 0; text-align: center; }
+  .hero-content h1 { font-size: clamp(36px, 7.5vw, 54px); line-height: 1.04; margin: 0 0 18px; }
+  .hero-content h1 span { color: #546158; }
+  .hero-description { max-width: 440px; font-size: 14px; color: #36413a; }
   .hero-actions { flex-direction: row; align-items: center; justify-content: center; gap: 22px; margin-top: 24px; }
   .hero-bottom { padding: 0 7%; margin-top: 28px; }
   .hero-facts { position: relative; inset: auto; margin: 0; gap: 28px; justify-content: center; width: 100%; }
@@ -453,7 +454,7 @@ footer { width: 88%; margin: auto; display: flex; justify-content: center; flex-
   .quality-list { grid-template-columns: 1fr; }
   .commission { align-items: center; gap: 14px; }
   .commission strong { font-size: 45px; }
-  .hero-content { margin-top: 120px; }
+  .hero-content { margin-top: 175px; }
   .hero-content h1 { font-size: 38px; letter-spacing: -.055em; }
   .hero-actions { gap: 16px; }
   .button { gap: 16px; padding-left: 18px; }
