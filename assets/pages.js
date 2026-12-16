@@ -183,7 +183,140 @@ document.querySelectorAll('.catalog-photo img').forEach(image => {
   }, { once: true });
 });
 
+function initializeCustomSelects() {
+  const selects = [...document.querySelectorAll('select')];
+  if (!selects.length) return;
+  const instances = [];
+
+  function closeAll(except) {
+    instances.forEach(instance => {
+      if (instance !== except) instance.setOpen(false);
+    });
+  }
+
+  selects.forEach((select, selectIndex) => {
+    if (select.dataset.customSelectReady) return;
+    select.dataset.customSelectReady = 'true';
+
+    const wrapper = document.createElement('div');
+    wrapper.className = 'custom-select';
+
+    const trigger = document.createElement('button');
+    trigger.type = 'button';
+    trigger.className = 'custom-select-trigger';
+    trigger.setAttribute('aria-haspopup', 'listbox');
+    trigger.setAttribute('aria-expanded', 'false');
+
+    const valueLabel = document.createElement('span');
+    valueLabel.className = 'custom-select-value';
+
+    const caret = document.createElement('span');
+    caret.className = 'custom-select-caret';
+    caret.setAttribute('aria-hidden', 'true');
+
+    trigger.append(valueLabel, caret);
+
+    const menu = document.createElement('div');
+    menu.className = 'custom-select-menu';
+    menu.setAttribute('role', 'listbox');
+    menu.id = `custom-select-menu-${selectIndex}`;
+    menu.hidden = true;
+    trigger.setAttribute('aria-controls', menu.id);
+
+    const optionButtons = [...select.options].map((option, optionIndex) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'custom-select-option';
+      button.setAttribute('role', 'option');
+      button.dataset.index = String(optionIndex);
+      button.textContent = option.textContent;
+      button.addEventListener('click', event => {
+        event.preventDefault();
+        event.stopPropagation();
+        select.selectedIndex = optionIndex;
+        sync();
+        setOpen(false);
+        trigger.focus();
+        select.dispatchEvent(new Event('input', { bubbles: true }));
+        select.dispatchEvent(new Event('change', { bubbles: true }));
+      });
+      menu.append(button);
+      return button;
+    });
+
+    function sync() {
+      const selected = select.options[select.selectedIndex] || select.options[0];
+      valueLabel.textContent = selected ? selected.textContent : '';
+      optionButtons.forEach((button, index) => {
+        button.setAttribute('aria-selected', String(index === select.selectedIndex));
+      });
+    }
+
+    function setOpen(open) {
+      wrapper.classList.toggle('is-open', open);
+      trigger.setAttribute('aria-expanded', String(open));
+      menu.hidden = !open;
+    }
+
+    trigger.addEventListener('click', event => {
+      event.preventDefault();
+      event.stopPropagation();
+      const willOpen = menu.hidden;
+      closeAll(instance);
+      setOpen(willOpen);
+      if (willOpen) {
+        const active = optionButtons[select.selectedIndex] || optionButtons[0];
+        active?.scrollIntoView({ block: 'nearest' });
+      }
+    });
+
+    wrapper.addEventListener('keydown', event => {
+      const focusedIndex = document.activeElement?.classList?.contains('custom-select-option')
+        ? Number(document.activeElement.dataset.index)
+        : select.selectedIndex;
+      if (event.key === 'Escape' && !menu.hidden) {
+        event.preventDefault();
+        setOpen(false);
+        trigger.focus();
+      } else if (event.key === 'ArrowDown') {
+        event.preventDefault();
+        if (menu.hidden) {
+          closeAll(instance);
+          setOpen(true);
+        }
+        const next = Math.min(optionButtons.length - 1, (focusedIndex < 0 ? 0 : focusedIndex) + 1);
+        optionButtons[next]?.focus();
+      } else if (event.key === 'ArrowUp') {
+        event.preventDefault();
+        if (menu.hidden) {
+          closeAll(instance);
+          setOpen(true);
+        }
+        const prev = Math.max(0, focusedIndex - 1);
+        optionButtons[prev]?.focus();
+      }
+    });
+
+    select.addEventListener('change', sync);
+    select.classList.add('custom-select-native');
+    select.tabIndex = -1;
+    select.setAttribute('aria-hidden', 'true');
+
+    select.before(wrapper);
+    wrapper.append(trigger, select, menu);
+
+    const instance = { wrapper, setOpen };
+    instances.push(instance);
+    sync();
+  });
+
+  document.addEventListener('click', event => {
+    if (!event.target.closest('.custom-select')) closeAll();
+  });
+}
+
 initializeCatalog();
 initializeGallery();
 initializeMailForms();
 initializeCalculator();
+initializeCustomSelects();
