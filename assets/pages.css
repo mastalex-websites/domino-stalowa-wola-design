@@ -1030,3 +1030,15 @@
   .form-panel { padding: 26px 20px; border-radius: 20px; }
   .form-panel .message-form { grid-template-columns: 1fr; }
 }
+
+.about-company figure img[src*="section-photo-12"],
+.editorial-cover img[src*="IMG_3484"] {
+  height: auto !important;
+  max-height: 580px;
+  object-fit: contain !important;
+  background: transparent;
+}
+.archive-card > img[src*="IMG_3484"] {
+  object-fit: contain !important;
+  background: #273429;
+}

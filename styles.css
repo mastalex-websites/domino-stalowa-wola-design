@@ -436,3 +436,11 @@ html.menu-open, html.menu-open body { overflow: hidden; overscroll-behavior: non
   .partner-tile h3 { font-size: 24px; }
   .journal-card div > span { bottom: 20px; }
 }
+
+img[src*="section-photo-12"],
+img[src*="IMG_3484"] {
+  object-fit: contain !important;
+  object-position: center !important;
+}
+#opinie .approach-panel-photo img { background: #303c32; }
+.journal-card > img[src*="section-photo-12"] { background: #354235; }
