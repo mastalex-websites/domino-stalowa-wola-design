@@ -400,8 +400,7 @@ footer { width: 88%; margin: auto; display: flex; justify-content: center; flex-
   .hero-facts { position: relative; inset: auto; margin: 0; gap: 28px; justify-content: center; width: 100%; }
   .hero-facts > div { min-width: 0; flex: 1; padding: 18px 0 0; border: 0; border-top: 1px solid #b4bfb4; border-radius: 0; background: transparent; backdrop-filter: none; }
   .hero-facts strong { font-size: 34px; }
-  .hero-search { grid-template-columns: 1fr; padding: 14px; }
-  .hero-select-menu { bottom: auto; top: calc(100% + 6px); }
+  .hero-search { display: none; }
   .story, .approach, .projects, .partners, .journal, .contact-details { width: 86%; }
   .story { padding: 75px 0 40px; }
   .story > p { font-size: clamp(27px, 5.3vw, 39px); }
