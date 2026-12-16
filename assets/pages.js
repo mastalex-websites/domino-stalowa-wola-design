@@ -315,8 +315,36 @@ function initializeCustomSelects() {
   });
 }
 
+function initializePropertyReadability() {
+  const info = document.querySelector('.property-information');
+  if (!info) return;
+
+  info.querySelectorAll('.detail-features li').forEach(item => {
+    const walker = document.createTreeWalker(item, NodeFilter.SHOW_TEXT);
+    let node;
+    while ((node = walker.nextNode())) {
+      if (node.textContent.trim()) {
+        node.textContent = node.textContent.replace(/^\s*[•–—\-·]+\s*/, '');
+        break;
+      }
+    }
+  });
+
+  info.querySelectorAll('.description-copy').forEach(copy => {
+    if (!copy.textContent.trim() && !copy.querySelector('img, iframe, video')) {
+      copy.replaceChildren();
+    }
+  });
+
+  const lead = document.querySelector('.property-intro .lead-copy');
+  if (lead && !lead.textContent.trim()) {
+    lead.replaceChildren();
+  }
+}
+
 initializeCatalog();
 initializeGallery();
 initializeMailForms();
 initializeCalculator();
+initializePropertyReadability();
 initializeCustomSelects();
