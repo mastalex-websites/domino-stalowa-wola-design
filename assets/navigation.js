@@ -45,5 +45,10 @@ export function initializeMobileNavigation() {
       }
     }
   });
+  function updateScrolled() {
+    document.body.classList.toggle('is-scrolled', window.scrollY > 24);
+  }
+  window.addEventListener('scroll', updateScrolled, { passive: true });
+  updateScrolled();
   updateMenu();
 }

@@ -75,7 +75,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
   align-items: center;
   justify-content: space-between;
   gap: 28px;
-  padding: 15px 4%;
+  padding: 20px 4.5%;
   border-radius: 0;
   background: rgba(233, 237, 235, 0.94);
   backdrop-filter: blur(14px);
@@ -83,6 +83,15 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
   color: var(--ink);
   border-bottom: 1px solid rgba(22, 27, 24, 0.1);
   box-shadow: 0 6px 24px rgba(0, 0, 0, 0.14);
+  transition: background-color .25s ease, border-color .25s ease, box-shadow .25s ease, padding .25s ease;
+}
+body:not(.interior-page):not(.is-scrolled) .nav {
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom-color: transparent;
+  box-shadow: none;
+  padding: 26px 4.5%;
 }
 .brand { display: inline-block; font-size: 25px; font-weight: 700; line-height: .9; letter-spacing: -.07em; }
 .brand span { display: block; font-size: 7px; font-weight: 500; letter-spacing: .28em; margin-top: 8px; }

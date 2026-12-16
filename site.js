@@ -1,4 +1,4 @@
-import { initializeMobileNavigation } from './assets/navigation.js';
+import { initializeMobileNavigation } from './assets/navigation.js?v=5';
 
 initializeMobileNavigation();
 
