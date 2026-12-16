@@ -448,3 +448,63 @@
   .description-break img { height: 260px; }
   .related-grid .catalog-photo { height: 240px; }
 }
+
+/* Global subpage centering & removal of list numbering */
+.subpage-main,
+.subpage-main h1,
+.subpage-main h2,
+.subpage-main h3,
+.subpage-main p,
+.subpage-main dt,
+.subpage-main dd,
+.subpage-main label,
+.subpage-main legend,
+.subpage-main summary,
+.subpage-main aside {
+  text-align: center;
+}
+.sub-navigation { justify-content: center; flex-wrap: wrap; }
+.crumbs { justify-content: center; }
+.catalog-cover { justify-content: center; text-align: center; }
+.catalog-cover > div,
+.catalog-cover .prose { margin-inline: auto; }
+.catalog-cover::after { background: linear-gradient(90deg, #e9edebf0 0%, #e9edebd9 55%, #e9edeb99 100%); }
+.catalog-filters label,
+.catalog-filters input,
+.message-form > label,
+.message-form input,
+.message-form textarea,
+.calculator-form label,
+.calculator-form input[type="number"] { text-align: center; }
+.custom-select-trigger { justify-content: center; text-align: center; position: relative; padding-inline: 36px; }
+.custom-select-caret { position: absolute; right: 14px; }
+.custom-select-option { text-align: center; }
+.property-title { justify-content: center; flex-direction: column; align-items: center; text-align: center; gap: 18px; }
+.property-title > div { margin-inline: auto; }
+.property-thumbnails { justify-content: safe center; }
+.property-story h2,
+.inquiry-panel h2,
+.property-intro h2,
+.description-block > h2,
+.features-section > h2,
+.certificates > h2,
+.related-properties > h2,
+.calculator-results h2 { margin-inline: auto; }
+.prose ul,
+.prose ol,
+.description-copy > ul,
+.description-copy > ol,
+.detail-features li ul,
+.detail-features li ol {
+  list-style: none;
+  padding-left: 0;
+  text-align: center;
+}
+.property-closing { justify-content: center; text-align: center; }
+.message-form > button { justify-self: center; }
+.message-form .f-check,
+.calculator-form .radio-label { justify-content: center; text-align: center; }
+.faq-answers summary { justify-content: center; text-align: center; position: relative; padding-inline: 32px; }
+.faq-answers summary span { position: absolute; right: 0; }
+.calculation-row { grid-template-columns: 1fr; gap: 6px; justify-items: center; text-align: center; }
+.editorial-links { text-align: center; }
